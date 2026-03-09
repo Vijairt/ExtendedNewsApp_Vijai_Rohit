@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExtendedNewsApp_Vijai_Rohit.Pages.NewsHomePage"
+             Title="News Pilot"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Header -->
+        <Label Text="News Pilot"
+               FontSize="26"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,20,0,10"/>
+
+        <!-- Category bar -->
+        <CollectionView x:Name="CategoryCollectionView"
+                        Grid.Row="1"
+                        HeightRequest="110"
+                        SelectionMode="Single"
+                        SelectionChanged="OnCategorySelected"
+                        Margin="10,0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="12"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 10"
+                            Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#444444}"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#2C2C2C}"
+                            Padding="10"
+                            WidthRequest="100"
+                            HeightRequest="95">
+                        <VerticalStackLayout Spacing="6"
+                                             VerticalOptions="Center"
+                                             HorizontalOptions="Center">
+                            <Image Source="{Binding ImageUrl}"
+                                   HeightRequest="40"
+                                   WidthRequest="40"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="{Binding Name}"
+                                   FontSize="13"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- News articles -->
+        <CollectionView x:Name="NewsCollectionView"
+                        Grid.Row="2"
+                        SelectionMode="Single"
+                        SelectionChanged="OnNewsSelected"
+                        Margin="0,10,0,0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.Header>
+                <BoxView HeightRequest="5"/>
+            </CollectionView.Header>
+            <CollectionView.Footer>
+                <BoxView HeightRequest="15"/>
+            </CollectionView.Footer>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="15,0"
+                            Padding="0"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#444444}"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#2C2C2C}">
+                        <VerticalStackLayout>
+                            <Image Source="{Binding Image}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="200"/>
+                            <Label Text="{Binding Title}"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   LineBreakMode="WordWrap"
+                                   MaxLines="3"
+                                   Margin="12,10,12,14"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="20">
+                        <Label Text="No articles found."
+                               FontSize="16"
+                               HorizontalOptions="Center"
+                               TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
